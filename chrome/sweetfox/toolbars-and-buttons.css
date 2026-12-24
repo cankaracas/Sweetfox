@@ -1,0 +1,77 @@
+﻿/* Sweetfox Glass Toolbars, Bookmarks & Native Window Controls
+ * Keeps exact button order, spacing, padding, and Windows caption button geometry.
+ */
+
+:root {
+  --toolbarbutton-hover-background: var(--ss-btn-hover) !important;
+  --toolbarbutton-active-background: var(--ss-btn-active) !important;
+  --toolbarbutton-background-color-hover: var(--ss-btn-hover) !important;
+  --toolbarbutton-background-color-active: var(--ss-btn-active) !important;
+}
+
+/* Nav-bar & tab strip buttons */
+.toolbarbutton-1 > .toolbarbutton-icon,
+.toolbarbutton-1 > .toolbarbutton-badge-stack,
+#tabs-newtab-button > .toolbarbutton-icon,
+#new-tab-button > .toolbarbutton-icon,
+#alltabs-button > .toolbarbutton-icon {
+  background-color: transparent !important;
+  transition: background-color 180ms var(--ss-ease) !important;
+}
+
+.toolbarbutton-1:not([disabled="true"]):hover > .toolbarbutton-icon,
+.toolbarbutton-1:not([disabled="true"]):hover > .toolbarbutton-badge-stack,
+#tabs-newtab-button:hover > .toolbarbutton-icon,
+#new-tab-button:hover > .toolbarbutton-icon,
+#alltabs-button:hover > .toolbarbutton-icon {
+  background-color: var(--ss-btn-hover) !important;
+}
+
+.toolbarbutton-1:not([disabled="true"]):is(:hover:active, [open="true"]) > .toolbarbutton-icon,
+.toolbarbutton-1:not([disabled="true"]):is(:hover:active, [open="true"]) > .toolbarbutton-badge-stack,
+#tabs-newtab-button:is(:hover:active, [open="true"]) > .toolbarbutton-icon,
+#new-tab-button:is(:hover:active, [open="true"]) > .toolbarbutton-icon,
+#alltabs-button:is(:hover:active, [open="true"]) > .toolbarbutton-icon {
+  background-color: var(--ss-btn-active) !important;
+}
+
+/* Always-visible bookmarks bar items */
+#PersonalToolbar toolbarbutton.bookmark-item {
+  color: var(--ss-text-primary) !important;
+  background-color: transparent !important;
+  border-radius: 6px !important;
+  transition: background-color 180ms var(--ss-ease) !important;
+}
+
+#PersonalToolbar toolbarbutton.bookmark-item:hover {
+  background-color: var(--ss-btn-hover) !important;
+}
+
+#PersonalToolbar toolbarbutton.bookmark-item:is(:hover:active, [open="true"]) {
+  background-color: var(--ss-btn-active) !important;
+}
+
+/* Native Windows caption buttons (-, □, ×) */
+.titlebar-button {
+  background-color: transparent !important;
+  color: var(--ss-text-primary) !important;
+  transition: background-color 160ms var(--ss-ease), color 160ms var(--ss-ease) !important;
+}
+
+.titlebar-button:hover {
+  background-color: var(--ss-btn-hover) !important;
+}
+
+.titlebar-button:hover:active {
+  background-color: var(--ss-btn-active) !important;
+}
+
+.titlebar-close:hover {
+  background-color: rgba(232, 17, 35, 0.78) !important;
+  color: #FFFFFF !important;
+}
+
+.titlebar-close:hover:active {
+  background-color: rgba(232, 17, 35, 0.92) !important;
+  color: #FFFFFF !important;
+}

@@ -1,0 +1,14 @@
+/* Sweetfox (Firefox 162+ Nova)
+ * Modular entry point — preserves 100% of your existing toolbar and tab layout.
+ */
+
+@import url("sweetfox/tokens.css");
+@import url("sweetfox/blended-body.css");
+@import url("sweetfox/tabs.css");
+@import url("sweetfox/urlbar.css");
+@import url("sweetfox/toolbars-and-buttons.css");
+@import url("sweetfox/popups-and-overlays.css");
+@import url("sweetfox/states-and-guards.css");
+
+/* Personal overrides — preserved across updates */
+@import url("sweetfox/overrides.css");

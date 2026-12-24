@@ -1,0 +1,95 @@
+﻿/* Sweetsight × Zen Nebula Glass — Firefox 162+ Nova about:newtab / about:home
+ * Preserves 100% of native Nova layout (logo, Google search card, pencil button)
+ * while blending the canvas seamlessly with the browser chrome above it.
+ */
+
+@-moz-document url("about:newtab"), url("about:home") {
+  :root,
+  body,
+  .darkWallpaper,
+  .lightWallpaper,
+  .darkWallpaper *,
+  .lightWallpaper * {
+    color-scheme: light dark !important;
+  }
+
+  :root {
+    --newtab-background-color: transparent !important;
+    --newtab-background-color-secondary: light-dark(rgba(255, 255, 255, 0.30), rgba(0, 0, 0, 0.26)) !important;
+    --newtab-background-card: light-dark(rgba(255, 255, 255, 0.34), rgba(0, 0, 0, 0.26)) !important;
+    --newtab-weather-background-color: var(--newtab-background-card) !important;
+    --newtab-overlay-color: light-dark(rgba(242, 246, 250, 0.45), rgba(10, 10, 14, 0.45)) !important;
+    --newtab-element-hover-color: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.10)) !important;
+    --newtab-element-active-color: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.16)) !important;
+    --newtab-text-primary-color: light-dark(#16161A, #F0EFF4) !important;
+    --newtab-text-secondary-color: light-dark(#4A4854, #B8B6C2) !important;
+  }
+
+  html,
+  body,
+  .outer-wrapper,
+  .nova-outer-wrapper {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Firefox 162 Nova Google search card (smoky Zen Nebula floating glass card) */
+  .nova-outer-wrapper.search-has-own-row::after {
+    background-color: light-dark(rgba(255, 255, 255, 0.32), rgba(0, 0, 0, 0.26)) !important;
+    backdrop-filter: blur(28px) saturate(140%) !important;
+    border: 1px solid light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.10)) !important;
+    box-shadow:
+      inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.09)),
+      0 14px 40px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.34)) !important;
+  }
+
+  /* Inner <moz-urlbar> & fallback search handoff button matching top smoky URL capsule */
+  .search-wrapper .search-inner-wrapper moz-urlbar {
+    --urlbar-background-color: light-dark(rgba(255, 255, 255, 0.30), rgba(0, 0, 0, 0.28)) !important;
+    --toolbar-field-background-color: light-dark(rgba(255, 255, 255, 0.30), rgba(0, 0, 0, 0.28)) !important;
+    --toolbar-field-border-color: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.09)) !important;
+    --background-color-box: light-dark(rgba(255, 255, 255, 0.30), rgba(0, 0, 0, 0.28)) !important;
+  }
+
+  .search-wrapper content-search-handoff-ui {
+    --content-search-handoff-ui-background-color: light-dark(rgba(255, 255, 255, 0.30), rgba(0, 0, 0, 0.28)) !important;
+    --content-search-handoff-ui-border-color: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.09)) !important;
+  }
+
+  /* Subtle glass cards for shortcuts / widgets if enabled */
+  .top-site-outer .tile,
+  .ds-card-grid .ds-card,
+  .card-outer {
+    background-color: light-dark(rgba(255, 255, 255, 0.30), rgba(0, 0, 0, 0.26)) !important;
+    border: 1px solid light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.09)) !important;
+    backdrop-filter: blur(20px) saturate(130%) !important;
+  }
+
+  /* Bottom-right customize pencil button — sleek smoky dark glass (no loud solid lavender) */
+  .personalize-button {
+    background-color: light-dark(rgba(255, 255, 255, 0.38), rgba(0, 0, 0, 0.32)) !important;
+    color: light-dark(#16161A, #ECEBF0) !important;
+    --icon-color: light-dark(#16161A, #ECEBF0) !important;
+    backdrop-filter: blur(20px) saturate(140%) !important;
+    border: 1px solid light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.12)) !important;
+    box-shadow:
+      inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.10)),
+      0 6px 20px rgba(0, 0, 0, 0.28) !important;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.30, 1), border-color 180ms cubic-bezier(0.16, 1, 0.30, 1) !important;
+  }
+
+  .personalize-button:hover {
+    background-color: light-dark(rgba(255, 255, 255, 0.52), rgba(0, 0, 0, 0.46)) !important;
+    border-color: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.20)) !important;
+  }
+
+  /* Slide-out Nova customize menu drawer */
+  .customize-menu.nova-enabled,
+  .customize-menu {
+    --customize-menu-bg: light-dark(rgba(246, 248, 252, 0.86), rgba(14, 14, 18, 0.86)) !important;
+    background: var(--customize-menu-bg) !important;
+    backdrop-filter: blur(32px) saturate(140%) !important;
+    border: 1px solid light-dark(rgba(0, 0, 0, 0.11), rgba(255, 255, 255, 0.11)) !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.44) !important;
+  }
+}

@@ -1,0 +1,9 @@
+/* Sweetfox (Firefox 162+ Nova) — Content Entry Point
+ * Styles ONLY Firefox internal pages, Google Search/Images, and WhatsApp Web.
+ * All other websites keep their untouched native appearance.
+ */
+
+@import url("sweetfox/content-newtab.css");
+@import url("sweetfox/content-about-pages.css");
+@import url("sweetfox/content-google.css");
+@import url("sweetfox/content-whatsapp.css");

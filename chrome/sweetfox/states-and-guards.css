@@ -1,0 +1,74 @@
+﻿/* Sweetfox Glass State & Accessibility Guards
+ * Fullscreen video protection, private browsing tint, inactive dimming,
+ * and Windows High Contrast / prefers-contrast compliance.
+ */
+
+/* Fullscreen video / F11: prevent wallpaper bleed behind dark scenes */
+:root:is([inDOMFullscreen], [inFullscreen]),
+:root:is([inDOMFullscreen], [inFullscreen]) body,
+:root:is([inDOMFullscreen], [inFullscreen]) #browser,
+:root:is([inDOMFullscreen], [inFullscreen]) #tabbrowser-tabbox,
+:root:is([inDOMFullscreen], [inFullscreen]) #tabbrowser-tabpanels,
+:root:is([inDOMFullscreen], [inFullscreen]) .browserSidebarContainer,
+:root:is([inDOMFullscreen], [inFullscreen]) .browserContainer,
+:root:is([inDOMFullscreen], [inFullscreen]) browser {
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+/* Private browsing: subtle translucent violet glass tint instead of opaque purple */
+:root[privatebrowsingmode="temporary"]:not([inDOMFullscreen], [inFullscreen]) {
+  background-color: var(--ss-private-tint) !important;
+}
+
+/* Inactive window: gentle tint & opacity shift without overriding Private browsing tint */
+:root:-moz-window-inactive:not([inDOMFullscreen], [inFullscreen]):not([privatebrowsingmode="temporary"]) {
+  background-color: var(--ss-window-tint-inactive) !important;
+}
+
+:root:-moz-window-inactive #navigator-toolbox {
+  opacity: 0.84;
+  transition: opacity 180ms var(--ss-ease);
+}
+
+#navigator-toolbox {
+  transition: opacity 180ms var(--ss-ease);
+}
+
+/* Accessibility guard: respect High Contrast and Increased Contrast modes */
+@media (prefers-contrast), (forced-colors) {
+  :root,
+  :root#main-window,
+  :root#main-window[customtitlebar],
+  :root#main-window[lwtheme],
+  :root#main-window[privatebrowsingmode="temporary"] {
+    --toolbox-background-color: revert !important;
+    --toolbar-bgcolor: revert !important;
+    --tabpanel-background-color: revert !important;
+    --chrome-content-separator-color: revert !important;
+    --tabs-navbar-separator-style: revert !important;
+  }
+
+  :root,
+  :root#main-window,
+  body,
+  :root#main-window body,
+  #navigator-toolbox,
+  #browser,
+  #tabbrowser-tabpanels,
+  .tab-background,
+  .urlbar-background,
+  .urlbar[open] .urlbarView-background,
+  findbar,
+  panel::part(content),
+  menupopup,
+  tooltip,
+  #statuspanel-label,
+  #sidebar-container[sidebar-launcher-expanded] {
+    background-color: revert !important;
+    background-image: revert !important;
+    backdrop-filter: none !important;
+    border-color: revert !important;
+    box-shadow: revert !important;
+  }
+}

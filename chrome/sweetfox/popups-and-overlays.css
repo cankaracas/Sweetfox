@@ -1,0 +1,131 @@
+﻿/* Sweetfox Glass Popups, Context Menus & Floating Overlays
+ * Keeps native Win11 Acrylic on context menus (widget.windows.mica.popups = 1)
+ * and guarantees high-contrast frosted glass readability on every overlay that
+ * floats over web pages (findbar, panels, statuspanel, tooltips, previews).
+ */
+
+/* Context menus (native Windows 11 Acrylic backdrop) */
+menupopup {
+  --panel-background: var(--ss-menupopup-bg) !important;
+  --panel-background-color: var(--ss-menupopup-bg) !important;
+  --panel-color: var(--ss-text-primary) !important;
+  --panel-text-color: var(--ss-text-primary) !important;
+  --panel-border-color: var(--ss-popup-border) !important;
+  --panel-border-radius: var(--ss-radius-popup) !important;
+}
+
+menupopup > :is(menu, menuitem)[_moz-menuactive]:not([disabled="true"]) {
+  background-color: var(--ss-row-hover) !important;
+  color: var(--ss-text-primary) !important;
+}
+
+/* Browser panels (Hamburger, Extensions, Downloads, Account, Site Info, etc.) */
+panel,
+#appMenu-popup,
+#unified-extensions-panel,
+#downloadsPanel,
+#customizationui-widget-panel,
+#identity-popup,
+#protections-popup,
+#editBookmarkPanel,
+#BMB_bookmarksPopup,
+#allTabsMenu-allTabsView {
+  --panel-background: var(--ss-popup-bg) !important;
+  --panel-background-color: var(--ss-popup-bg) !important;
+  --panel-color: var(--ss-text-primary) !important;
+  --panel-text-color: var(--ss-text-primary) !important;
+  --panel-border-color: var(--ss-popup-border) !important;
+  --panel-border-radius: var(--ss-radius-popup) !important;
+  --arrowpanel-background: var(--ss-popup-bg) !important;
+  --arrowpanel-color: var(--ss-text-primary) !important;
+  --arrowpanel-border-color: var(--ss-popup-border) !important;
+  --arrowpanel-border-radius: var(--ss-radius-popup) !important;
+  --panel-box-shadow-margin: 24px;
+}
+
+panel::part(content) {
+  background: var(--ss-popup-bg) !important;
+  backdrop-filter: var(--ss-glass-blur) !important;
+  border: 1px solid var(--ss-popup-border) !important;
+  border-radius: var(--ss-radius-popup) !important;
+  box-shadow: var(--ss-popup-shadow) !important;
+}
+
+/* Floating overlays over content area (prevents invisible findbar / statuspanel pitfall) */
+findbar,
+.browserContainer > findbar,
+.findbar-container {
+  --toolbar-bgcolor: var(--ss-popup-bg) !important;
+  --toolbar-background-color: var(--ss-popup-bg) !important;
+  background-color: var(--ss-popup-bg) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  border-top: 1px solid var(--ss-popup-border) !important;
+  color: var(--ss-text-primary) !important;
+}
+
+#statuspanel-label,
+address-footer {
+  background-color: var(--ss-popup-bg) !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  border: 1px solid var(--ss-popup-border) !important;
+  color: var(--ss-text-primary) !important;
+}
+
+#tab-preview-panel::part(content),
+tooltip,
+.tooltip-box,
+#tabbrowser-tab-tooltip {
+  background-color: var(--ss-popup-bg) !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  border: 1px solid var(--ss-popup-border) !important;
+  border-radius: 10px !important;
+  color: var(--ss-text-primary) !important;
+  box-shadow: var(--ss-popup-shadow) !important;
+}
+
+notificationbox,
+.notificationbox-stack,
+notification-message,
+#customization-container {
+  --toolbar-bgcolor: var(--ss-popup-bg) !important;
+  --toolbar-background-color: var(--ss-popup-bg) !important;
+  background-color: var(--ss-popup-bg) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  border-color: var(--ss-popup-border) !important;
+  color: var(--ss-text-primary) !important;
+}
+
+/* Library, Bookmarks Sidebar & History Sidebar contrast protection */
+@-moz-document url("chrome://browser/content/places/places.xhtml"),
+               url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+               url("chrome://browser/content/places/historySidebar.xhtml") {
+  :root,
+  #placesList,
+  #placeContent,
+  tree,
+  treechildren {
+    --organizer-toolbar-background: transparent !important;
+    --organizer-pane-background: transparent !important;
+    --organizer-content-background: transparent !important;
+    background-color: var(--ss-window-tint) !important;
+    color: var(--ss-text-primary) !important;
+  }
+
+  treechildren::-moz-tree-cell-text {
+    color: var(--ss-text-primary) !important;
+  }
+
+  treechildren::-moz-tree-image,
+  treechildren::-moz-tree-twisty {
+    fill: var(--ss-icon-fill) !important;
+  }
+
+  richlistbox,
+  richlistitem,
+  .downloadTarget,
+  .downloadDetails {
+    color: var(--ss-text-primary) !important;
+  }
+}

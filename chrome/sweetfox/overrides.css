@@ -1,0 +1,9 @@
+﻿/* Kişisel ince ayar dosyanız (overrides.css)
+ * Bu dosya userChrome.css içinde en son yüklenir.
+ * İstediğiniz özel renk, cam koyuluğu veya blur değişikliklerini buraya ekleyebilirsiniz.
+ *
+ * Örnek — cam koyuluğunu biraz daha şeffaf yapmak için:
+ * :root {
+ *   --ss-window-tint: rgba(20, 20, 24, 0.12) !important;
+ * }
+ */

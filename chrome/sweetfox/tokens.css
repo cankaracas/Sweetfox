@@ -1,0 +1,55 @@
+﻿/* Sweetsight × Zen Nebula Design Tokens (Firefox 162+ Nova)
+ * Tuned for ZERO milky gray haze over Sweetsight's native C++20 SWCA Acrylic
+ * backdrop (0x1E101014 dark / 0x30FAF6F2 light).
+ *
+ * Notice the Zen Nebula signature:
+ *   - Window root is 100% transparent (zero double-tinted fog)
+ *   - Capsules use deep smoky translucent fills (rgba(0,0,0,0.26–0.38)) paired
+ *     with whisper-thin light specular rims instead of chalky white washes.
+ */
+
+:root {
+  /* Pure transparent window canvas — DWM SWCA Acrylic handles the entire uniform glass */
+  --ss-window-tint: transparent;
+  --ss-window-tint-inactive: transparent;
+  --ss-private-tint: light-dark(rgba(120, 90, 200, 0.08), rgba(40, 22, 72, 0.14));
+
+  /* Tab glass capsules (Zen Nebula smoky depth × Sweetsight specular rim) */
+  --ss-tab-selected-bg: light-dark(rgba(255, 255, 255, 0.42), rgba(0, 0, 0, 0.34));
+  --ss-tab-selected-border: light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.11));
+  --ss-tab-hover-bg: light-dark(rgba(255, 255, 255, 0.24), rgba(0, 0, 0, 0.20));
+  --ss-tab-specular: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.09));
+  --ss-tab-shadow: 0 2px 10px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.26));
+
+  /* Address bar & search capsule (deep smoky Zen Nebula glass) */
+  --ss-pill-bg: light-dark(rgba(255, 255, 255, 0.30), rgba(0, 0, 0, 0.28));
+  --ss-pill-bg-hover: light-dark(rgba(255, 255, 255, 0.42), rgba(0, 0, 0, 0.38));
+  --ss-pill-border: light-dark(rgba(0, 0, 0, 0.11), rgba(255, 255, 255, 0.09));
+  --ss-pill-border-focus: light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.20));
+  --ss-pill-specular: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.07));
+
+  /* Ultra-subtle divider token (used only inside popups/menus; chrome itself has ZERO seam) */
+  --ss-hairline: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.08));
+
+  /* High-contrast frosted overlays (URL dropdown, panels, findbar, statuspanel, previews) */
+  --ss-popup-bg: light-dark(rgba(246, 248, 252, 0.88), rgba(14, 14, 18, 0.86));
+  --ss-menupopup-bg: light-dark(rgba(246, 248, 252, 0.68), rgba(14, 14, 18, 0.68));
+  --ss-popup-border: light-dark(rgba(0, 0, 0, 0.11), rgba(255, 255, 255, 0.11));
+  --ss-popup-shadow: 0 12px 36px light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.48));
+  --ss-glass-blur: blur(32px) saturate(140%);
+
+  /* Crisp text & icon contrast tuned for deep transparent glass */
+  --ss-text-primary: light-dark(#16161A, #F0EFF4);
+  --ss-text-secondary: light-dark(#4A4854, #B8B6C2);
+  --ss-icon-fill: light-dark(#2C2B34, #D2D0DC);
+
+  /* Interactive glass pill states */
+  --ss-btn-hover: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.10));
+  --ss-btn-active: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.16));
+  --ss-row-hover: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08));
+  --ss-row-selected: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.13));
+
+  /* Sweetsight smooth GPU easing curve */
+  --ss-ease: cubic-bezier(0.16, 1, 0.30, 1);
+  --ss-radius-popup: 12px;
+}

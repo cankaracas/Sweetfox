@@ -1,0 +1,400 @@
+/* Sweetfox — WhatsApp Web Liquid Glass (High-Readability Edition)
+ * Scoped strictly to web.whatsapp.com.
+ *
+ * Preserves genuine translucent Liquid Glass while preventing Archived Chats and
+ * left/middle/right drawers from bleeding through underlying panes.
+ */
+
+@-moz-document domain("web.whatsapp.com") {
+  /* Force CSS color-scheme to match WhatsApp Web's dark/light toggle */
+  html:has(body.dark),
+  body.dark,
+  .dark {
+    color-scheme: dark !important;
+  }
+
+  html:has(body:not(.dark)):not(.dark),
+  body:not(.dark):not(:has(.dark)) {
+    color-scheme: light !important;
+  }
+
+  /* Root & structural frame transparency */
+  html,
+  body,
+  #app,
+  .app-wrapper-web,
+  .two,
+  .three,
+  [data-testid="wa-web-main-screen"],
+  [data-testid="conversation-panel-wrapper"],
+  [data-testid="conversation-panel-messages"],
+  [data-testid="chat-list"],
+  .landing-wrapper,
+  .landing-header,
+  .x1iek97a,
+  .xsm26vf,
+  .xe4h88v,
+  .xs1q97v {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Hide noisy doodle wallpaper tile so background stays calm blurred glass */
+  [data-asset-chat-background-dark],
+  [data-asset-chat-background-light],
+  [data-testid="conversation-panel-wrapper"] > div[style*="background-image"],
+  #main > div[style*="background-image"],
+  .x1iek97a[style*="background-image"] {
+    opacity: 0 !important;
+    background-image: none !important;
+  }
+
+  /* Hide underlying chat list whenever any left/middle drawer (e.g. Archived Chats) mounts */
+  .app-wrapper-web:has(
+    [data-testid="drawer-left"] > div > span > div,
+    [data-testid="drawer-left"] > span > div,
+    [data-testid="drawer-left"] header,
+    [data-testid="drawer-middle"] > div > span > div,
+    [data-testid="drawer-middle"] > span > div,
+    [data-testid="drawer-middle"] header
+  ) :is(
+    [data-testid="wa-web-main-screen"] > div > div:nth-child(4):not(:has([data-testid="drawer-left"])),
+    #side
+  ) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  @media screen and (max-width: 1300px) {
+    .app-wrapper-web:has(
+      [data-testid="drawer-right"] > span > div,
+      [data-testid="drawer-right"] > div > span > div,
+      [data-testid="drawer-right"] header
+    ) #main {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  }
+
+  /* Subtle backdrop blur when floating menus, emoji/sticker pickers, or modals open */
+  .app-wrapper-web:has(
+    > div:last-child > div > div > div > div > [data-menu-content],
+    #expressions-panel-container > span > div,
+    > span:nth-child(3) > div
+  ) :is(
+    #side,
+    #main [data-testid="conversation-panel-messages"],
+    #main > span:nth-child(2),
+    [data-testid="drawer-left"],
+    [data-testid="status-player-media"]
+  ) {
+    filter: blur(14px) !important;
+  }
+
+  .app-wrapper-web:has(> span:nth-child(3) > div, > span:nth-child(4) > div) [data-testid="wa-web-main-screen"] {
+    filter: blur(16px) !important;
+  }
+
+  /* Transparent splash & structural tokens (mode-agnostic) */
+  :root,
+  .dark,
+  .light,
+  .color-refresh,
+  .app-wrapper-web {
+    --splashscreen-startup-background: transparent !important;
+    --splashscreen-startup-background-rgb: transparent !important;
+    --startup-background: transparent !important;
+    --intro-background: transparent !important;
+    --app-background: transparent !important;
+    --WDS-surface-default: transparent !important;
+    --WDS-background-wash-inset: transparent !important;
+    --WDS-background-wash-plain: transparent !important;
+    --WDS-surface-emphasized: transparent !important;
+    --WDS-surface-elevated-emphasized: transparent !important;
+    --WDS-systems-chat-background-wallpaper: transparent !important;
+    --background-default: transparent !important;
+    --panel-background: transparent !important;
+    --panel-background-deeper: transparent !important;
+    --panel-header-background: transparent !important;
+    --conversation-panel-background: transparent !important;
+    --rich-text-panel-background: transparent !important;
+  }
+
+  /* Hide opaque corner SVG tail triangles on translucent bubbles */
+  [data-icon="tail-in"],
+  [data-icon="tail-out"] {
+    opacity: 0 !important;
+  }
+
+  /* Transparent splash screen pseudo-elements */
+  ._apdm::after,
+  .x98f6rh::after {
+    display: none !important;
+  }
+
+  /* ---------------- DARK MODE (body.dark) ---------------- */
+  html.dark,
+  body.dark,
+  body.dark .color-refresh,
+  body.dark .app-wrapper-web,
+  .color-refresh.dark {
+    /* Whisper-thin calm glass wash on panes (keeps wallpaper glow, improves ink contrast) */
+    #main {
+      background: rgba(6, 8, 12, 0.16) !important;
+    }
+
+    #side {
+      background: rgba(6, 8, 12, 0.22) !important;
+      border-inline-end: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Subtle glass wash on far-left icon navigation rail */
+    --navbar-background: rgba(6, 8, 12, 0.28) !important;
+
+    /* Translucent Liquid Glass drawers */
+    --drawer-background: rgba(6, 8, 12, 0.24) !important;
+
+    /* Crisp dark-mode text & link legibility tokens */
+    --WDS-content-default: #F0F3F6 !important;
+    --WDS-content-deemphasized: #B8C2CC !important;
+    --primary-strong: #F0F3F6 !important;
+    --primary: #E9EDEF !important;
+    --secondary: #B8C2CC !important;
+    --teal: #4AE68A !important;
+    --WDS-accent-default: #4AE68A !important;
+
+    /* Interactive chat list rows */
+    --background-default-hover: rgba(255, 255, 255, 0.07) !important;
+    --background-lightest-hover: rgba(255, 255, 255, 0.07) !important;
+    --background-default-active: rgba(255, 255, 255, 0.12) !important;
+
+    /* Deep frosted glass search & composer capsules */
+    --WDS-systems-chat-surface-composer: rgba(10, 12, 18, 0.64) !important;
+    --compose-input-background: rgba(10, 12, 18, 0.64) !important;
+    --search-input-background: rgba(10, 12, 18, 0.64) !important;
+    --panel-input-background: rgba(10, 12, 18, 0.64) !important;
+    --reactions-panel-search-background-color: rgba(10, 12, 18, 0.64) !important;
+    --bot-suggestion-background-color: rgba(10, 12, 18, 0.64) !important;
+    --chevron-button-background: rgba(10, 12, 18, 0.64) !important;
+
+    /* Incoming bubble: deep smoky obsidian translucent glass */
+    --WDS-systems-bubble-surface-incoming: rgba(12, 14, 20, 0.72) !important;
+    --incoming-background: rgba(12, 14, 20, 0.72) !important;
+    --incoming-background-deeper: rgba(0, 0, 0, 0.34) !important;
+
+    /* Outgoing bubble: deep emerald-obsidian translucent glass */
+    --WDS-systems-bubble-surface-outgoing: rgba(8, 58, 44, 0.76) !important;
+    --outgoing-background: rgba(8, 58, 44, 0.76) !important;
+    --outgoing-background-deeper: rgba(6, 44, 33, 0.44) !important;
+
+    /* System, date, E2E notice & group info cards */
+    --WDS-systems-bubble-surface-system: rgba(10, 12, 18, 0.72) !important;
+    --WDS-systems-bubble-surface-e2e: rgba(10, 12, 18, 0.72) !important;
+    --system-message-background: rgba(10, 12, 18, 0.72) !important;
+    --notification-e2e-background: rgba(10, 12, 18, 0.72) !important;
+    --notification-non-e2e-background: rgba(10, 12, 18, 0.72) !important;
+
+    /* Floating trays, popups & elevated surfaces */
+    --WDS-systems-chat-surface-tray: rgba(10, 12, 18, 0.84) !important;
+    --reactions-panel-background-color: rgba(10, 12, 18, 0.84) !important;
+    --poll-modal-footer-background-color: rgba(10, 12, 18, 0.84) !important;
+    --transient-background: rgba(10, 12, 18, 0.84) !important;
+    --WDS-surface-elevated-default: rgba(10, 12, 18, 0.82) !important;
+    --WDS-background-elevated-wash-plain: rgba(10, 12, 18, 0.82) !important;
+    --WDS-background-dimmer: rgba(0, 0, 0, 0.42) !important;
+
+    /* Subtle glass dividers */
+    --border-strong: rgba(255, 255, 255, 0.08) !important;
+    --border-list: rgba(255, 255, 255, 0.07) !important;
+    --border-panel: rgba(255, 255, 255, 0.08) !important;
+    --WDS-divider-default: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  body.dark [data-testid="wa-web-main-screen"] > div > header {
+    background-color: rgba(6, 8, 12, 0.28) !important;
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.06) !important;
+  }
+
+  /* Left/middle/right drawers — matching translucent Liquid Glass wash */
+  body.dark [data-testid="drawer-left"] > div > span > div,
+  body.dark [data-testid="drawer-left"] > span > div,
+  body.dark [data-testid="drawer-middle"] > div > span > div,
+  body.dark [data-testid="drawer-middle"] > span > div {
+    background-color: rgba(6, 8, 12, 0.24) !important;
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  body.dark [data-testid="drawer-right"] > span > div,
+  body.dark [data-testid="drawer-right"] > div > span > div {
+    background-color: rgba(6, 8, 12, 0.24) !important;
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* Deep obsidian frosted surface on WhatsApp group-info/system card (.x12peec7) */
+  body.dark .x12peec7 {
+    background-color: rgba(10, 12, 18, 0.72) !important;
+    backdrop-filter: blur(24px) saturate(140%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  }
+
+  /* Message bubbles — crisp translucent fill without backdrop-filter stacking traps */
+  body.dark .message-in > div > div:not(:has([data-testid="sticker-container"])) {
+    background-color: rgba(12, 14, 20, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
+  }
+
+  body.dark .message-out > div > div:not(:has([data-testid="sticker-container"])) {
+    background-color: rgba(8, 58, 44, 0.76) !important;
+    border: 1px solid rgba(68, 224, 165, 0.20) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.26) !important;
+  }
+
+  /* Subtle readability shadow on text floating directly over transparent headers/sidebars */
+  body.dark #main header,
+  body.dark #side header,
+  body.dark [data-testid="conversation-info-header-chat-title"],
+  body.dark [data-testid="cell-frame-title"] {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Floating trays, popups, modals, media lightbox, status viewer & QR landing card (dark) */
+  body.dark [data-testid="media-viewer"],
+  body.dark [role="menu"],
+  body.dark [role="dialog"],
+  body.dark [data-animate-modal-popup],
+  body.dark [data-animate-status-viewer] .x1h2kqdt,
+  body.dark .landing-window,
+  body.dark #expressions-panel-container > span > div {
+    background-color: rgba(10, 12, 18, 0.84) !important;
+    backdrop-filter: blur(28px) saturate(140%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48) !important;
+  }
+
+  /* ---------------- LIGHT MODE (body:not(.dark)) ---------------- */
+  body:not(.dark):not(:has(.dark)),
+  body:not(.dark):not(:has(.dark)) .color-refresh,
+  body:not(.dark):not(:has(.dark)) .app-wrapper-web {
+    #main {
+      background: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    #side {
+      background: rgba(255, 255, 255, 0.20) !important;
+      border-inline-end: 1px solid rgba(0, 0, 0, 0.08) !important;
+    }
+
+    --navbar-background: rgba(255, 255, 255, 0.24) !important;
+    --drawer-background: rgba(255, 255, 255, 0.22) !important;
+
+    --WDS-content-default: #111B21 !important;
+    --WDS-content-deemphasized: #4A5560 !important;
+    --primary-strong: #111B21 !important;
+    --primary: #111B21 !important;
+    --secondary: #4A5560 !important;
+    --teal: #008069 !important;
+    --WDS-accent-default: #008069 !important;
+
+    --background-default-hover: rgba(0, 0, 0, 0.06) !important;
+    --background-lightest-hover: rgba(0, 0, 0, 0.06) !important;
+    --background-default-active: rgba(0, 0, 0, 0.10) !important;
+
+    --WDS-systems-chat-surface-composer: rgba(255, 255, 255, 0.74) !important;
+    --compose-input-background: rgba(255, 255, 255, 0.74) !important;
+    --search-input-background: rgba(255, 255, 255, 0.74) !important;
+    --panel-input-background: rgba(255, 255, 255, 0.74) !important;
+    --reactions-panel-search-background-color: rgba(255, 255, 255, 0.74) !important;
+    --bot-suggestion-background-color: rgba(255, 255, 255, 0.74) !important;
+    --chevron-button-background: rgba(255, 255, 255, 0.74) !important;
+
+    --WDS-systems-bubble-surface-incoming: rgba(255, 255, 255, 0.72) !important;
+    --incoming-background: rgba(255, 255, 255, 0.72) !important;
+    --incoming-background-deeper: rgba(0, 0, 0, 0.06) !important;
+
+    --WDS-systems-bubble-surface-outgoing: rgba(214, 248, 226, 0.78) !important;
+    --outgoing-background: rgba(214, 248, 226, 0.78) !important;
+    --outgoing-background-deeper: rgba(0, 90, 55, 0.12) !important;
+
+    --WDS-systems-bubble-surface-system: rgba(255, 255, 255, 0.74) !important;
+    --WDS-systems-bubble-surface-e2e: rgba(255, 255, 255, 0.74) !important;
+    --system-message-background: rgba(255, 255, 255, 0.74) !important;
+    --notification-e2e-background: rgba(255, 255, 255, 0.74) !important;
+    --notification-non-e2e-background: rgba(255, 255, 255, 0.74) !important;
+
+    --WDS-systems-chat-surface-tray: rgba(248, 250, 253, 0.88) !important;
+    --reactions-panel-background-color: rgba(248, 250, 253, 0.88) !important;
+    --poll-modal-footer-background-color: rgba(248, 250, 253, 0.88) !important;
+    --transient-background: rgba(248, 250, 253, 0.88) !important;
+    --WDS-surface-elevated-default: rgba(248, 250, 253, 0.84) !important;
+    --WDS-background-elevated-wash-plain: rgba(248, 250, 253, 0.84) !important;
+    --WDS-background-dimmer: rgba(242, 246, 250, 0.34) !important;
+
+    --border-strong: rgba(0, 0, 0, 0.08) !important;
+    --border-list: rgba(0, 0, 0, 0.08) !important;
+    --border-panel: rgba(0, 0, 0, 0.08) !important;
+    --WDS-divider-default: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  body:not(.dark):not(:has(.dark)) [data-testid="wa-web-main-screen"] > div > header {
+    background-color: rgba(255, 255, 255, 0.24) !important;
+    border-inline-end: 1px solid rgba(0, 0, 0, 0.06) !important;
+  }
+
+  body:not(.dark):not(:has(.dark)) [data-testid="drawer-left"] > div > span > div,
+  body:not(.dark):not(:has(.dark)) [data-testid="drawer-left"] > span > div,
+  body:not(.dark):not(:has(.dark)) [data-testid="drawer-middle"] > div > span > div,
+  body:not(.dark):not(:has(.dark)) [data-testid="drawer-middle"] > span > div {
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    border-inline-end: 1px solid rgba(0, 0, 0, 0.08) !important;
+  }
+
+  body:not(.dark):not(:has(.dark)) [data-testid="drawer-right"] > span > div,
+  body:not(.dark):not(:has(.dark)) [data-testid="drawer-right"] > div > span > div {
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    border-inline-start: 1px solid rgba(0, 0, 0, 0.08) !important;
+  }
+
+  body:not(.dark):not(:has(.dark)) .x12peec7 {
+    background-color: rgba(255, 255, 255, 0.74) !important;
+    backdrop-filter: blur(24px) saturate(140%) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  }
+
+  body:not(.dark):not(:has(.dark)) .message-in > div > div:not(:has([data-testid="sticker-container"])) {
+    background-color: rgba(255, 255, 255, 0.72) !important;
+    border: 1px solid rgba(0, 0, 0, 0.07) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  body:not(.dark):not(:has(.dark)) .message-out > div > div:not(:has([data-testid="sticker-container"])) {
+    background-color: rgba(214, 248, 226, 0.78) !important;
+    border: 1px solid rgba(0, 120, 70, 0.14) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  body:not(.dark):not(:has(.dark)) #main header,
+  body:not(.dark):not(:has(.dark)) #side header,
+  body:not(.dark):not(:has(.dark)) [data-testid="conversation-info-header-chat-title"],
+  body:not(.dark):not(:has(.dark)) [data-testid="cell-frame-title"] {
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+  }
+
+  body:not(.dark):not(:has(.dark)) [data-testid="media-viewer"],
+  body:not(.dark):not(:has(.dark)) [role="menu"],
+  body:not(.dark):not(:has(.dark)) [role="dialog"],
+  body:not(.dark):not(:has(.dark)) [data-animate-modal-popup],
+  body:not(.dark):not(:has(.dark)) [data-animate-status-viewer] .x1h2kqdt,
+  body:not(.dark):not(:has(.dark)) .landing-window,
+  body:not(.dark):not(:has(.dark)) #expressions-panel-container > span > div {
+    background-color: rgba(248, 250, 253, 0.88) !important;
+    backdrop-filter: blur(28px) saturate(140%) !important;
+    border: 1px solid rgba(0, 0, 0, 0.10) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14) !important;
+  }
+}

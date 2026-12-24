@@ -1,0 +1,87 @@
+﻿/* Sweetfox Glass — Internal Firefox Pages (about:*)
+ * Extends the blended Liquid Glass canvas to about:blank, about:privatebrowsing,
+ * about:preferences, about:addons, about:config, about:support, and about:downloads.
+ */
+
+/* Prevent flashes on empty/new tabs */
+@-moz-document url("about:blank") {
+  html,
+  body {
+    background: transparent !important;
+  }
+}
+
+/* Private browsing start page */
+@-moz-document url("about:privatebrowsing") {
+  :root,
+  html,
+  html.private,
+  body {
+    color-scheme: light dark !important;
+    --background-color-canvas: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  content-search-handoff-ui {
+    --content-search-handoff-ui-background-color: light-dark(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.065)) !important;
+    --content-search-handoff-ui-border-color: light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.12)) !important;
+  }
+
+  .search-handoff-button,
+  .promo {
+    background-color: light-dark(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.065)) !important;
+    backdrop-filter: blur(28px) saturate(140%) !important;
+    border: 1px solid light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.12)) !important;
+  }
+}
+
+/* Settings, Add-ons, Config, Support & Downloads */
+@-moz-document url-prefix("about:preferences"),
+               url-prefix("about:addons"),
+               url-prefix("about:config"),
+               url-prefix("about:support"),
+               url-prefix("about:downloads") {
+  :root,
+  html,
+  body {
+    --in-content-page-background: transparent !important;
+    --background-color-canvas: transparent !important;
+    --background-color-box: light-dark(rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06)) !important;
+    --dialog-background-color: light-dark(rgba(246, 248, 252, 0.88), rgba(14, 14, 18, 0.88)) !important;
+    --table-row-background-color: light-dark(rgba(255, 255, 255, 0.22), rgba(20, 20, 24, 0.30)) !important;
+    --table-row-background-color-alternate: light-dark(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.04)) !important;
+    --in-content-box-background: light-dark(rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06)) !important;
+    --in-content-box-border-color: light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.11)) !important;
+    --card-background-color: light-dark(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.06)) !important;
+    --card-border-color: light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.11)) !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  .navigation {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Frosted sticky headers so scrolled content never bleeds through */
+  .sticky-container,
+  .main-search {
+    background-color: light-dark(rgba(246, 248, 252, 0.72), rgba(14, 14, 18, 0.68)) !important;
+    background-image: none !important;
+    backdrop-filter: blur(24px) saturate(140%) !important;
+  }
+
+  .card,
+  addon-card .card,
+  moz-card,
+  groupbox {
+    background-color: light-dark(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.055)) !important;
+    border-color: light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.11)) !important;
+  }
+
+  table,
+  #prefs {
+    background-color: light-dark(rgba(255, 255, 255, 0.26), rgba(20, 20, 24, 0.35)) !important;
+  }
+}

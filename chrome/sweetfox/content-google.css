@@ -1,0 +1,423 @@
+/* Sweetfox — Google Search & Google Images Liquid Glass
+ * Matches Search, Images, AI Mode, and Homepage across regional Google TLDs
+ * while leaving /maps, /recaptcha, /sorry, /travel, /flights, /finance, /intl untouched.
+ */
+
+@-moz-document regexp("^https?://(www\\.|images\\.|encrypted\\.)?google\\.[a-z]{2,3}(\\.[a-z]{2})?(/($|(\\?|search($|[/?#])|webhp($|[/?#])|imghp($|[/?#])|aimode($|[/?#])|preferences($|[/?#])|url\\?).*))?$") {
+  /* Root surface & internal Google tokens */
+  :root,
+  html,
+  body {
+    --xhUGwc: transparent !important;
+    --COEmY: transparent !important;
+    --LM8x9c: transparent !important;
+    --aYn2S: transparent !important;
+    --EpFNW: transparent !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Allowlist-protected full blended transparency (clears wrappers without
+   * touching images, SVGs, inline Maps, dialogs, menus, cards, search pills, or filter chips). */
+  header,
+  footer,
+  main,
+  nav,
+  aside,
+  section,
+  article,
+  form,
+  [role="main"],
+  [role="navigation"],
+  [role="contentinfo"],
+  [role="complementary"],
+  #main,
+  #cnt,
+  #rcnt,
+  #center_col,
+  #rhs,
+  #rso,
+  #botstuff,
+  #footcnt,
+  #fbar,
+  #sfooter,
+  #top_nav,
+  #hdtb,
+  #hdtb-msb,
+  #appbar,
+  #extabar,
+  #taw,
+  #bres,
+  #search,
+  #searchform,
+  .tsf,
+  .L3eUgb,
+  .o3j99,
+  .c93Gbe,
+  .f6F9Be,
+  .w6VYqd,
+  .SDkEP,
+  .dRYYxd,
+  .a4bIc,
+  div:not(
+    [aria-label="Google Maps"],
+    [aria-label="Google Maps"] *,
+    [role="img"],
+    [role="dialog"],
+    [role="menu"],
+    [role="listbox"],
+    [role="tooltip"],
+    [role="progressbar"],
+    [role="option"],
+    [role="menuitem"],
+    [role="switch"],
+    [role="slider"],
+    g-menu,
+    .RNNXgb,
+    .aajZCb,
+    .OBMEnb,
+    .hdzaWe,
+    .kp-wholepage,
+    .osrp-blk,
+    .I6TXqe,
+    .dG2XIf,
+    .xpdopen,
+    .immersive-container,
+    .review-dialog,
+    #Sva75c,
+    .p7sI2,
+    .tvh9oe,
+    [data-viewer-container],
+    .sfbg,
+    .GKS7s,
+    .omFXYd
+  ) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Ensure CSS Grid layout containers & unscrolled header never draw boxed frames */
+  .YNk70c,
+  .rfiSsc {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  #searchform:not(.minidiv) .sfbg {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Clear Google left-rail & header divider lines (including logical border properties) */
+  nav,
+  aside,
+  [role="navigation"],
+  [role="complementary"],
+  #appbar,
+  #hdtb,
+  .sfbg {
+    border-inline-end: none !important;
+    border-inline-start: none !important;
+    border-right: none !important;
+    border-left: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Clip left-sidebar horizontal overflow without breaking #hdtb dropdowns or pagination */
+  aside,
+  [role="complementary"],
+  nav:not(#hdtb):not(#top_nav):not(#botstuff),
+  [role="navigation"]:not(#hdtb):not(#top_nav):not(#botstuff):not([aria-label*="Page"]):not([aria-label*="Sayfa"]) {
+    overflow-x: clip !important;
+    box-sizing: border-box !important;
+  }
+
+  :is(
+    aside,
+    nav:not(#hdtb):not(#top_nav):not(#botstuff),
+    [role="navigation"]:not(#hdtb):not(#top_nav):not(#botstuff):not([aria-label*="Page"]):not([aria-label*="Sayfa"])
+  ) :is(a, button, [role="button"], [role="listitem"], span, p) {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Clean inner search input */
+  textarea.gLFyf,
+  input.gLFyf,
+  .gLFyf {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* AI Overview card base geometry (never clips vertical collapse / "Show more") */
+  #rcnt .hdzaWe {
+    border-radius: 16px !important;
+    padding: 14px 18px !important;
+    box-sizing: border-box !important;
+    outline: none !important;
+    overflow-x: clip !important;
+  }
+
+  /* ---------------- DARK MODE ---------------- */
+  @media (prefers-color-scheme: dark) {
+    :root,
+    html,
+    body {
+      --uv-styles-color-surface: rgba(14, 14, 18, 0.88) !important;
+      --uv-styles-color-footer: rgba(0, 0, 0, 0.32) !important;
+      --gS5jXb: rgba(255, 255, 255, 0.09) !important;
+    }
+
+    /* Sticky header when scrolled */
+    #searchform.minidiv .sfbg,
+    .minidiv .sfbg {
+      background-color: rgba(12, 14, 18, 0.68) !important;
+      backdrop-filter: blur(28px) saturate(140%) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Smoky glass search pill */
+    div.RNNXgb,
+    #searchform.minidiv div.RNNXgb {
+      background-color: rgba(0, 0, 0, 0.34) !important;
+      backdrop-filter: blur(24px) saturate(140%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.11) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 6px 24px rgba(0, 0, 0, 0.28) !important;
+      transition: background-color 180ms cubic-bezier(0.16, 1, 0.30, 1), border-color 180ms cubic-bezier(0.16, 1, 0.30, 1) !important;
+    }
+
+    div.RNNXgb:hover,
+    div.RNNXgb:focus-within {
+      background-color: rgba(0, 0, 0, 0.46) !important;
+      border-color: rgba(255, 255, 255, 0.20) !important;
+    }
+
+    /* Autocomplete dropdown (seamless joint with no double-border seam) */
+    .aajZCb,
+    .emcav .RNNXgb,
+    .OBMEnb {
+      background-color: rgba(14, 14, 18, 0.90) !important;
+      backdrop-filter: blur(32px) saturate(140%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .emcav .RNNXgb {
+      border-bottom: none !important;
+    }
+
+    .aajZCb {
+      border-top: none !important;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48) !important;
+    }
+
+    /* AI Overview, Knowledge Panel & featured glass cards */
+    #rcnt .hdzaWe,
+    .kp-wholepage,
+    .osrp-blk,
+    .I6TXqe,
+    .dG2XIf.ouUsKb,
+    .xpdopen {
+      background-color: rgba(8, 10, 14, 0.34) !important;
+      backdrop-filter: blur(22px) saturate(135%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      border-radius: 16px !important;
+    }
+
+    /* Smooth bottom fade curtain on collapsed AI Overview (Google controls visibility) */
+    #rcnt .omFXYd {
+      background: linear-gradient(
+        to bottom,
+        rgba(12, 14, 18, 0) 0%,
+        rgba(12, 14, 18, 0.82) 55%,
+        rgba(12, 14, 18, 0.94) 100%
+      ) !important;
+      pointer-events: none !important;
+    }
+
+    /* Frosted pill for "Daha fazla göster" / "Show more" scoped strictly inside AI Overview */
+    #rcnt .hdzaWe .lACQkd [role="button"],
+    #rcnt .hdzaWe button[aria-expanded="false"],
+    #rcnt .hdzaWe [role="button"][aria-expanded="false"],
+    #rcnt .hdzaWe .niO4u,
+    #rcnt .in7vHe .niO4u {
+      background-color: rgba(14, 16, 22, 0.88) !important;
+      backdrop-filter: blur(20px) saturate(140%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    /* Subtle blended glass query-refinement chips & homepage buttons */
+    .GKS7s,
+    .gNO89b,
+    .RNmpXc {
+      background-color: rgba(255, 255, 255, 0.045) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: none !important;
+      transition: background-color 180ms cubic-bezier(0.16, 1, 0.30, 1) !important;
+    }
+
+    .GKS7s:hover,
+    .gNO89b:hover,
+    .RNmpXc:hover {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+    }
+
+    /* Dialogs, popup menus, tooltips, Google Images side preview & immersive overlays */
+    [role="dialog"],
+    [role="menu"],
+    [role="listbox"],
+    [role="tooltip"],
+    g-menu,
+    g-popup > div,
+    .review-dialog,
+    div.immersive-container,
+    #Sva75c,
+    .p7sI2,
+    .tvh9oe,
+    [data-viewer-container],
+    #liveresults-sports-immersive__match-fullpage,
+    #liveresults-sports-immersive__team-fullpage,
+    #liveresults-sports-immersive__league-fullpage {
+      background-color: rgba(14, 14, 18, 0.90) !important;
+      backdrop-filter: blur(32px) saturate(140%) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    hr,
+    .exZRme {
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+  }
+
+  /* ---------------- LIGHT MODE ---------------- */
+  @media (prefers-color-scheme: light) {
+    :root,
+    html,
+    body {
+      --uv-styles-color-surface: rgba(246, 248, 252, 0.90) !important;
+      --uv-styles-color-footer: rgba(255, 255, 255, 0.36) !important;
+      --gS5jXb: rgba(0, 0, 0, 0.10) !important;
+    }
+
+    #searchform.minidiv .sfbg,
+    .minidiv .sfbg {
+      background-color: rgba(246, 248, 252, 0.76) !important;
+      backdrop-filter: blur(28px) saturate(140%) !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    }
+
+    div.RNNXgb,
+    #searchform.minidiv div.RNNXgb {
+      background-color: rgba(255, 255, 255, 0.42) !important;
+      backdrop-filter: blur(24px) saturate(140%) !important;
+      border: 1px solid rgba(0, 0, 0, 0.12) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 6px 24px rgba(0, 0, 0, 0.08) !important;
+      transition: background-color 180ms cubic-bezier(0.16, 1, 0.30, 1), border-color 180ms cubic-bezier(0.16, 1, 0.30, 1) !important;
+    }
+
+    div.RNNXgb:hover,
+    div.RNNXgb:focus-within {
+      background-color: rgba(255, 255, 255, 0.56) !important;
+      border-color: rgba(0, 0, 0, 0.20) !important;
+    }
+
+    .aajZCb,
+    .emcav .RNNXgb,
+    .OBMEnb {
+      background-color: rgba(248, 250, 253, 0.92) !important;
+      backdrop-filter: blur(32px) saturate(140%) !important;
+      border: 1px solid rgba(0, 0, 0, 0.11) !important;
+    }
+
+    .emcav .RNNXgb {
+      border-bottom: none !important;
+    }
+
+    .aajZCb {
+      border-top: none !important;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14) !important;
+    }
+
+    #rcnt .hdzaWe,
+    .kp-wholepage,
+    .osrp-blk,
+    .I6TXqe,
+    .dG2XIf.ouUsKb,
+    .xpdopen {
+      background-color: rgba(255, 255, 255, 0.38) !important;
+      backdrop-filter: blur(22px) saturate(135%) !important;
+      border: 1px solid rgba(0, 0, 0, 0.09) !important;
+      border-radius: 16px !important;
+    }
+
+    #rcnt .omFXYd {
+      background: linear-gradient(
+        to bottom,
+        rgba(246, 248, 252, 0) 0%,
+        rgba(246, 248, 252, 0.84) 55%,
+        rgba(246, 248, 252, 0.96) 100%
+      ) !important;
+      pointer-events: none !important;
+    }
+
+    #rcnt .hdzaWe .lACQkd [role="button"],
+    #rcnt .hdzaWe button[aria-expanded="false"],
+    #rcnt .hdzaWe [role="button"][aria-expanded="false"],
+    #rcnt .hdzaWe .niO4u,
+    #rcnt .in7vHe .niO4u {
+      background-color: rgba(248, 250, 253, 0.92) !important;
+      backdrop-filter: blur(20px) saturate(140%) !important;
+      border: 1px solid rgba(0, 0, 0, 0.14) !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10) !important;
+    }
+
+    .GKS7s,
+    .gNO89b,
+    .RNmpXc {
+      background-color: rgba(0, 0, 0, 0.04) !important;
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
+      box-shadow: none !important;
+      transition: background-color 180ms cubic-bezier(0.16, 1, 0.30, 1) !important;
+    }
+
+    .GKS7s:hover,
+    .gNO89b:hover,
+    .RNmpXc:hover {
+      background-color: rgba(0, 0, 0, 0.09) !important;
+    }
+
+    [role="dialog"],
+    [role="menu"],
+    [role="listbox"],
+    [role="tooltip"],
+    g-menu,
+    g-popup > div,
+    .review-dialog,
+    div.immersive-container,
+    #Sva75c,
+    .p7sI2,
+    .tvh9oe,
+    [data-viewer-container],
+    #liveresults-sports-immersive__match-fullpage,
+    #liveresults-sports-immersive__team-fullpage,
+    #liveresults-sports-immersive__league-fullpage {
+      background-color: rgba(248, 250, 253, 0.92) !important;
+      backdrop-filter: blur(32px) saturate(140%) !important;
+      border-color: rgba(0, 0, 0, 0.10) !important;
+    }
+
+    hr,
+    .exZRme {
+      border-color: rgba(0, 0, 0, 0.08) !important;
+    }
+  }
+}

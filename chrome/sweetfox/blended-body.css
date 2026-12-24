@@ -1,0 +1,109 @@
+﻿/* Blended Single-Canvas Glass Body for Firefox 162+ Nova
+ * 100% continuous glass canvas from the very top pixel of #TabsToolbar
+ * through #nav-bar, #PersonalToolbar, #browser, #tabbrowser-tabpanels, and
+ * about:newtab — ZERO horizontal dividing seams and ZERO gray filters.
+ * Scoped to :root#main-window so standalone chrome dialogs stay untouched.
+ */
+
+:root#main-window,
+:root#main-window[customtitlebar],
+:root#main-window[lwtheme],
+:root#main-window[customtitlebar][lwtheme],
+:root#main-window[privatebrowsingmode="temporary"] {
+  background-color: var(--ss-window-tint) !important;
+  background-image: none !important;
+
+  /* Clear every Firefox 162 Nova & lightweight theme surface fill */
+  --toolbox-background-color: transparent !important;
+  --toolbox-background-color-inactive: transparent !important;
+  --toolbox-background-image: none !important;
+  --toolbox-background-gradient: none !important;
+  --lwt-accent-color: transparent !important;
+  --lwt-accent-color-inactive: transparent !important;
+  --lwt-header-image: none !important;
+  --lwt-additional-images: none !important;
+  --toolbar-bgcolor: transparent !important;
+  --toolbar-background-color: transparent !important;
+  --tabpanel-background-color: transparent !important;
+
+  /* Zero separators between TabsToolbar, nav-bar, PersonalToolbar, and content */
+  --tabs-navbar-separator-style: none !important;
+  --tabs-navbar-separator-color: transparent !important;
+  --chrome-content-separator-color: transparent !important;
+
+  /* Unified glass typography & icon colors */
+  --toolbox-text-color: var(--ss-text-primary) !important;
+  --toolbox-text-color-inactive: var(--ss-text-secondary) !important;
+  --toolbar-color: var(--ss-text-primary) !important;
+  --toolbar-text-color: var(--ss-text-primary) !important;
+  --toolbarbutton-icon-fill: var(--ss-icon-fill) !important;
+  --lwt-text-color: var(--ss-text-primary) !important;
+  --lwt-tab-text: var(--ss-text-primary) !important;
+}
+
+/* Firefox 162 Nova paints the window surface directly on body (browser-shared.css) */
+:root#main-window body,
+:root#main-window body:-moz-window-inactive {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Unified completely seamless chrome strips */
+#navigator-toolbox,
+#navigator-toolbox:-moz-window-inactive,
+#toolbar-menubar,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar,
+.browser-toolbar,
+.browser-toolbar:not(.browser-titlebar) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove DWM ColorPrevalence=1 ActiveBorder top line (browser.css) */
+:root#main-window[customtitlebar][sizemode="normal"] #navigator-toolbox,
+:root#main-window[customtitlebar][sizemode="normal"] #navigator-toolbox:-moz-window-inactive {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* Clear #browser background painted in content-area.css for horizontal tabs */
+#browser,
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserSidebarContainer,
+.browserContainer,
+.browserStack {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Enable clean GPU layer compositing for transparent content browsers (Zen Nebula pattern) */
+browser[transparent="true"] {
+  background-color: transparent !important;
+  transform: translateZ(0);
+}
+
+/* Blend sidebar seamlessly when opened */
+#sidebar-box,
+#sidebar-main,
+#sidebar-launcher-splitter {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: var(--ss-hairline) !important;
+}
+
+#sidebar-container[sidebar-launcher-expanded] {
+  background-color: var(--ss-popup-bg) !important;
+  background-image: none !important;
+  backdrop-filter: var(--ss-glass-blur) !important;
+  border-color: var(--ss-hairline) !important;
+}

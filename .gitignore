@@ -1,0 +1,45 @@
+# Compiled binaries and build artifacts
+bin/
+obj/
+dist/
+*.obj
+*.lib
+*.exp
+*.pdb
+*.dll
+*.exe
+
+# Environment, secrets, and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.secret
+secrets.*
+
+# Local overrides and backups
+*.bak
+*.backup*
+chrome.backup-*
+user.js.backup-*
+overrides.local.css
+prefs.js
+
+# Logs, dumps, and temporary media captures
+*.log
+*.bmp
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.mkv
+dump.txt
+
+# IDE / editor / OS metadata
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+.DS_Store

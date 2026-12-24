@@ -1,0 +1,90 @@
+﻿/* Sweetfox Glass Tabs (Firefox 162+ Nova)
+ * Preserves 100% of native horizontal tab layout, heights, margins, and order.
+ * Overrides Nova's background shorthand gradient border (tabs.css:1095).
+ */
+
+.tabbrowser-tab {
+  color: var(--ss-text-secondary) !important;
+  transition: color 180ms var(--ss-ease) !important;
+}
+
+.tabbrowser-tab:is([selected], [visuallyselected], :hover) {
+  color: var(--ss-text-primary) !important;
+}
+
+.tab-background {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition:
+    background-color 180ms var(--ss-ease),
+    border-color 180ms var(--ss-ease),
+    box-shadow 220ms var(--ss-ease) !important;
+}
+
+/* Unselected tab hover capsule */
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected], [multiselected]) {
+  background: var(--ss-tab-hover-bg) !important;
+  background-image: none !important;
+  border-color: var(--ss-hairline) !important;
+}
+
+/* Active & multiselected tab glass capsule (also clears Nova :root[theme-in-app] gradient border) */
+.tab-background:is([selected], [multiselected]),
+:root[theme-in-app] .tab-background:is([selected], [multiselected]),
+:root[lwtheme] .tab-background:is([selected], [multiselected]) {
+  background: var(--ss-tab-selected-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--ss-tab-selected-border) !important;
+  outline: none !important;
+  box-shadow: var(--ss-tab-specular), var(--ss-tab-shadow) !important;
+}
+
+/* Subtle accent highlight when multiple tabs are selected together */
+.tab-background[multiselected]:not([selected]),
+:root[theme-in-app] .tab-background[multiselected]:not([selected]) {
+  border-color: var(--ss-pill-border-focus) !important;
+}
+
+/* Keyboard focus indicator stays crisp and accessible */
+#tabbrowser-tabs[tablist-has-focus] .tabbrowser-tab.tablist-keyboard-focus > .tab-stack > .tab-background {
+  outline: 1px solid var(--ss-pill-border-focus) !important;
+  outline-offset: -1px !important;
+}
+
+/* Clean close button hover pill */
+.tab-close-button {
+  transition: background-color 160ms var(--ss-ease) !important;
+}
+
+.tab-close-button:hover {
+  background-color: var(--ss-btn-hover) !important;
+}
+
+.tab-close-button:hover:active {
+  background-color: var(--ss-btn-active) !important;
+}
+
+/* Frosted glass pill behind audio/muted tab icons (keeps pinned/collapsed badges legible) */
+.tab-icon-overlay,
+.tabbrowser-tab[selected] .tab-icon-overlay,
+.tabbrowser-tab[selected] .tab-icon-overlay:-moz-window-inactive,
+.tab-icon-overlay:-moz-window-inactive {
+  background-color: var(--ss-popup-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--ss-popup-border) !important;
+  box-shadow: none !important;
+  color: var(--ss-text-primary) !important;
+}
+
+.tab-icon-overlay:hover {
+  background-color: var(--ss-btn-hover) !important;
+  border-color: var(--ss-pill-border-focus) !important;
+}
+
+/* Split-view subtle glass border */
+#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer {
+  border-color: var(--ss-hairline) !important;
+}

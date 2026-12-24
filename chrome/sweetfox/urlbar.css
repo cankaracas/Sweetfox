@@ -1,0 +1,151 @@
+﻿/* Sweetsight × Zen Nebula Glass URL Bar & Frosted Popover (Firefox 162+ Nova)
+ * Preserves exact centered flex-spring layout and native dimensions.
+ * Fixes Firefox 162 Nova's purple moz-button Shadow DOM pill on #urlbar-searchmode-switcher.
+ */
+
+:root {
+  --toolbar-field-background-color: var(--ss-pill-bg) !important;
+  --toolbar-field-border-color: var(--ss-pill-border) !important;
+  --toolbar-field-color: var(--ss-text-primary) !important;
+  --toolbar-field-background-color-focus: var(--ss-pill-bg-hover) !important;
+  --toolbar-field-border-color-focus: var(--ss-pill-border-focus) !important;
+  --toolbar-field-text-color-focus: var(--ss-text-primary) !important;
+  --toolbar-field-focus-background-color: var(--ss-popup-bg) !important;
+  --toolbar-field-focus-border-color: var(--ss-pill-border-focus) !important;
+  --toolbar-field-focus-color: var(--ss-text-primary) !important;
+
+  --urlbar-background-color: var(--ss-pill-bg) !important;
+  --urlbar-background-color-focus: var(--ss-popup-bg) !important;
+  --urlbar-box-background-color: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08)) !important;
+  --urlbar-box-background-color-hover: light-dark(rgba(0, 0, 0, 0.11), rgba(255, 255, 255, 0.14)) !important;
+  --urlbar-box-background-color-active: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.18)) !important;
+  --urlbar-box-background-color-focus: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.10)) !important;
+}
+
+/* Resting smoky glass capsule */
+.urlbar-background,
+#urlbar > .urlbar-background {
+  background-color: var(--ss-pill-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--ss-pill-border) !important;
+  box-shadow: var(--ss-pill-specular) !important;
+  transition:
+    background-color 180ms var(--ss-ease),
+    border-color 180ms var(--ss-ease),
+    box-shadow 220ms var(--ss-ease) !important;
+}
+
+/* Hover & focused (closed) glass capsule */
+.urlbar:hover:not([open], [focused]) > .urlbar-background,
+.urlbar[focused]:not([open]) > .urlbar-background,
+#urlbar:hover:not([open], [focused]) > .urlbar-background,
+#urlbar[focused]:not([open]) > .urlbar-background {
+  background-color: var(--ss-pill-bg-hover) !important;
+  border-color: var(--ss-pill-border-focus) !important;
+  outline: none !important;
+}
+
+.urlbar[focused]:not([open]) > .urlbar-input-container,
+#urlbar[focused]:not([open]) > .urlbar-input-container {
+  background-color: transparent !important;
+  outline: none !important;
+}
+
+/* Open URL bar + Nova joint popover (seamless high-contrast frosted glass, no joint seam) */
+.urlbar[open] > .urlbar-background,
+.urlbar[open] .urlbarView-background,
+#urlbar[open] > .urlbar-background,
+#urlbar[open] .urlbarView-background {
+  background-color: var(--ss-popup-bg) !important;
+  background-image: none !important;
+  backdrop-filter: var(--ss-glass-blur) !important;
+  border: 1px solid var(--ss-popup-border) !important;
+  box-shadow: var(--ss-popup-shadow) !important;
+}
+
+.urlbar[open] > .urlbar-background,
+#urlbar[open] > .urlbar-background {
+  border-bottom: none !important;
+}
+
+.urlbar[open] .urlbarView-background,
+#urlbar[open] .urlbarView-background {
+  border-top: none !important;
+}
+
+.urlbar[open] > .urlbar-input-container,
+#urlbar[open] > .urlbar-input-container {
+  outline: none !important;
+}
+
+/* URL dropdown rows */
+.urlbarView-row {
+  color: var(--ss-text-primary) !important;
+}
+
+.urlbarView-row:hover > .urlbarView-row-inner,
+.urlbarView-row[hover] > .urlbarView-row-inner {
+  background-color: var(--ss-row-hover) !important;
+}
+
+.urlbarView-row[selected] > .urlbarView-row-inner {
+  background-color: var(--ss-row-selected) !important;
+  color: var(--ss-text-primary) !important;
+}
+
+#urlbar:not([noresults]) > .urlbarView > .search-one-offs:not([hidden]) {
+  border-top: 1px solid var(--ss-hairline) !important;
+}
+
+/* Search mode switcher ("G v" / magnifying glass pill inside URL bar)
+ * In Firefox 162 Nova this is a <moz-button> whose Shadow DOM .button-background
+ * reads --button-background-color, --button-background-color-ghost, and -muted tokens.
+ */
+.searchmode-switcher,
+#urlbar-searchmode-switcher {
+  --button-background-color: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.09)) !important;
+  --button-background-color-hover: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.15)) !important;
+  --button-background-color-active: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.20)) !important;
+  --button-background-color-ghost: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.09)) !important;
+  --button-background-color-ghost-hover: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.15)) !important;
+  --button-background-color-ghost-active: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.20)) !important;
+  --button-background-color-muted: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.09)) !important;
+  --button-background-color-muted-hover: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.15)) !important;
+  --button-background-color-muted-active: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.20)) !important;
+  --button-background-color-primary: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.09)) !important;
+  --button-background-color-primary-hover: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.15)) !important;
+  --button-text-color: var(--ss-text-primary) !important;
+  --button-text-color-ghost: var(--ss-text-primary) !important;
+  --button-text-color-muted: var(--ss-text-primary) !important;
+  --button-text-color-primary: var(--ss-text-primary) !important;
+  --button-border: 1px solid var(--ss-hairline) !important;
+  --button-border-color: var(--ss-hairline) !important;
+  --button-border-color-hover: var(--ss-pill-border-focus) !important;
+  --button-border-color-active: var(--ss-pill-border-focus) !important;
+  --button-border-color-muted: var(--ss-hairline) !important;
+  --button-border-color-muted-hover: var(--ss-pill-border-focus) !important;
+  --button-border-color-muted-active: var(--ss-pill-border-focus) !important;
+  --button-border-color-selected: var(--ss-hairline) !important;
+  --border-color-selected: transparent !important;
+  --color-accent-primary: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.10)) !important;
+  --color-accent-primary-hover: light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.16)) !important;
+  --color-accent-primary-active: light-dark(rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.22)) !important;
+}
+
+.searchmode-switcher::part(button),
+#urlbar-searchmode-switcher::part(button) {
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* URL bar text & placeholder readability */
+#urlbar-input,
+#urlbar-input::placeholder {
+  color: var(--ss-text-primary) !important;
+}
+
+#urlbar-input::placeholder {
+  opacity: 0.62 !important;
+}
